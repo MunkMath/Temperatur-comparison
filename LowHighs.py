@@ -47,12 +47,13 @@ def LowHigh_graph(x):
     lows = dict["lows"]
     dates = dict["dates"]
 
+    #Formatting title names
     Format_prelim = (x.removesuffix("_2014.csv")).title()
     Format_name = Format_prelim.replace("_", " ")
 
     #Plotting
     #The fill_between, alpha just lowers colour intensity   
-    figure = plt.figure(dpi = 128, figsize = (14,7))
+    figure = plt.figure(dpi = 128, figsize = (10,7))
     plt.plot(dates, highs, c = 'red', alpha = 0.5)
     plt.plot(dates, lows, c = 'blue', alpha = 0.5)
     plt.fill_between(dates, highs, lows, facecolor='blue', alpha=0.1)
@@ -62,5 +63,3 @@ def LowHigh_graph(x):
     plt.xlabel('', fontsize = 16)
     plt.ylabel("Temperature")
     plt.tick_params(axis='both', which = 'major', labelsize = 16)
-
-    plt.show()

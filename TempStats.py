@@ -1,4 +1,6 @@
 import math
+import numpy as np
+from scipy import stats
 import csv
 from great_tables import GT
 from LowHighs import *
@@ -29,6 +31,14 @@ def mean(x):
     return sum(x)/len(x)
 
 
+
+
+def pvalue_test(t):
+
+    if t <= 0.05:
+        return "Yes"
+    else:
+        return "No"
 
 
 
@@ -72,17 +82,32 @@ def Stats(x,y):
     avg_lowy = round(mean(lows_y),2)
 
 
-    #Labelings
-    rx = x.removesuffix("_2014.csv")
-    ry = y.removesuffix("_2014.csv")
+
+    #T-test computations and comparisons to standard 0.05 alpa value
+    #This is an independent group t-test
+    t_high = stats.ttest_ind(highs_x,highs_y,equal_var = False)
+    t_low =  stats.ttest_ind(lows_x,lows_y,equal_var = False)
+
+    Answer_high = pvalue_test(t_high.pvalue)
+    Answer_low = pvalue_test(t_low.pvalue)
+
+    #Labelings, adding spacings, capitalize
+
+    fx = (x.removesuffix("_2014.csv")).title()
+    fy = (y.removesuffix("_2014.csv")).title()
+    rx = fx.replace("_", " ")
+    ry = fy.replace("_", " ")
 
 
     #Forming table dictionary and implementing great-tables.
     Table_dict = {
-    "Data Type/Place" : ["Max high temp.", "Min high temp.", "Max low temp.", "Min low temp.", "Average highs", "Average lows"],
-    rx : [max_highsx, min_highsx, max_lowsx, min_lowsx, avg_highx, avg_lowx],
+    "Data Type/Place" : ["Max high temp.", "Min high temp.", "Average highs", "Max low temp.", "Min low temp.",  "Average lows"],
+    rx : [max_highsx, min_highsx, avg_highx, max_lowsx, min_lowsx,  avg_lowx],
     ry : [max_highsy, min_highsy, max_lowsy, min_lowsy, avg_highy, avg_lowy],
+    "t-test for highs resp. lows" : [t_high.pvalue, "Lower than 0.05: " + Answer_high, "", t_low.pvalue, "Lower than 0.05: " + Answer_low, ""],
     }
+
+    
 
     frame = pd.DataFrame(Table_dict)
 
