@@ -10,4 +10,4 @@ d = 'death_valley_2014.csv'
 
 LowHigh_graph(s)
 LowHigh_graph(d)
-Stats('sitka_weather_2014.csv', 'death_valley_2014.csv')
+Stats('sitka_2014.csv', 'death_valley_2014.csv')
