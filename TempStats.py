@@ -97,6 +97,3 @@ def Stats(x,y):
     )
 
     table.gtsave("TempStats.png")
-
-
-Stats('sitka_weather_2014.csv', 'death_valley_2014.csv')
